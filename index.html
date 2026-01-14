@@ -7,7 +7,7 @@
     <title>⋆𐙚₊Portfolio˚⊹</title>
 
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍒%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='50%25' x='50%25' dominant-baseline='central' text-anchor='middle' font-size='80'%3E🍒%3C/text%3E%3C/svg%3E">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -15,7 +15,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
     <style>
-        /* --- 1. 全域風格設定 (Brutalist Style) --- */
         :root {
             --bg-color: #f0f0f0;
             --text-color: #1a1a1a;
@@ -43,7 +42,6 @@
             cursor: url('image/arrow.png') 0 0, auto;
         }
 
-        /* 游標設定 */
         a,
         button,
         .btn,
@@ -63,7 +61,6 @@
             list-style: none;
         }
 
-        /* --- 2. 跑馬燈 (Marquee) --- */
         .marquee-container {
             background-color: var(--text-color);
             color: var(--accent-color);
@@ -94,7 +91,6 @@
             }
         }
 
-        /* --- 3. 導覽列 --- */
         header.custom-header {
             position: sticky;
             top: 40px;
@@ -162,7 +158,6 @@
             }
         }
 
-        /* --- 4. 主佈局網格 --- */
         main {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
@@ -181,7 +176,6 @@
             z-index: -1;
         }
 
-        /* --- 5. Hero 區塊 (重點修改區) --- */
         .hero-section {
             grid-column: 1 / -1;
             padding: 100px 20px;
@@ -189,15 +183,11 @@
             text-align: center;
             border-right: var(--border-style);
             background: var(--bg-color);
-
-            /* 必須設定 relative 讓內部的 absolute 元素定位 */
             position: relative;
             z-index: 1;
-            /* 防止液體跑出去 */
             overflow: hidden;
         }
 
-        /* 🟢 2. 新增：WebGL Canvas 樣式 */
         canvas#gooey-overlay {
             position: absolute;
             top: 0;
@@ -205,13 +195,10 @@
             width: 100%;
             height: 100%;
             z-index: 1;
-            /* 液體層級：比背景高，比文字低 */
             pointer-events: none;
-            /* 讓滑鼠可以穿透 */
             opacity: 0.9;
         }
 
-        /* 文字設定 (確保在液體上方) */
         .hero-title {
             font-size: 4rem;
             text-transform: uppercase;
@@ -219,7 +206,6 @@
             font-weight: 900;
             position: relative;
             z-index: 10;
-            /* 文字最上層 */
         }
 
         .hero-subtitle {
@@ -230,10 +216,8 @@
             padding: 5px 15px;
             position: relative;
             z-index: 10;
-            /* 文字最上層 */
         }
 
-        /* --- 其他區塊樣式 (保持不變) --- */
         .about-section {
             grid-column: 1 / -1;
             display: grid;
@@ -496,7 +480,6 @@
         uniform float u_speed;
         uniform vec3 u_color;
 
-        // Simplex Noise 算法
         vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
         vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
         vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
@@ -542,7 +525,6 @@
             shape *= pow(.5 * uv.y + .7 + pow(u_scroll_progr, 2.) + (.4 * u_scroll_progr * (1. - pow(vUv.x - .2, 2.))), 10.);
             shape = clamp(shape, 0., 1.);
             
-            // 下落效果計算
             float dots = 0.;
             float bars = 0.;
             float light = 0.;
@@ -588,7 +570,6 @@
             float gooey = smoothstep(.48, .5, shape);
             gooey -= .1 * smoothstep(.5, .6, shape);
             
-            // 顏色混合
             vec3 color = u_color;
             color.r += .2 * (1. - vUv.y) * (1. - u_scroll_progr);
             color *= gooey;
@@ -617,13 +598,13 @@
                         <li class="nav-item"><a class="nav-link oval-btn" href="#home">TOP</a></li>
                         <li class="nav-item"><a class="nav-link oval-btn" href="#about">ABOUT</a></li>
                         <li class="nav-item"><a class="nav-link oval-btn" href="#portfolio">PORTFOLIO</a></li>
-                        
+
                         <li class="nav-item">
                             <a class="nav-link oval-btn" href="https://www.instagram.com/chxnlinh/" target="_blank">
                                 CONTACT
                             </a>
                         </li>
-                        
+
                     </ul>
                 </div>
             </div>
@@ -687,21 +668,27 @@
         </section>
 
         <section id="portfolio" class="gallery-section">
-            <div class="project-item">
+            <a href="https://www.canva.com/design/DAG7ozRodaA/vbtveaj30QGZucvqbzbaPA/view?utm_content=DAG7ozRodaA&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=had8c24d264" class="project-item" target="_blank">
+                
                 <div class="hover-label">Graphic Design</div>
+                
                 <div class="floating-shape" style="width: 60px; height: 60px; top: 10%; left: 10%;" data-speed="-0.3">
                 </div>
-                <div class="img-wrapper"><img src="image/Graphic Design.png" class="project-img parallax-img"
-                        alt="作品1"></div>
+                
+                <div class="img-wrapper">
+                    <img src="image/Graphic Design.png" class="project-img parallax-img" alt="作品1">
+                </div>
+                
                 <div class="project-info">
                     <h3>商業攝影</h3>
-                    <p>平面設計 / 排版</p>
+                    <p>平面設計 / 排版(👆點擊觀看)</p>
                 </div>
-            </div>
+            
+            </a>
             <div class="project-item">
                 <div class="hover-label">Photography</div>
-                <div class="img-wrapper"><img src="image/Photography.png" class="project-img parallax-img"
-                        alt="作品2"></div>
+                <div class="img-wrapper"><img src="image/Photography.png" class="project-img parallax-img" alt="作品2">
+                </div>
                 <div class="project-info">
                     <h3>攝影集</h3>
                     <p>攝影 / 後製</p>
@@ -752,28 +739,24 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // --- A. 註冊 GSAP ScrollTrigger ---
         gsap.registerPlugin(ScrollTrigger);
 
         const canvasEl = document.querySelector("#gooey-overlay");
         const heroSection = document.querySelector(".hero-section");
         const devicePixelRatio = Math.min(window.devicePixelRatio, 2);
 
-        // WebGL 參數 (可在這裡調顏色)
         const params = {
             scrollProgress: 0,
             colWidth: 0.7,
             speed: 0.05,
             scale: 0.25,
             seed: 0.231,
-            // 螢光綠色 [R, G, B]
             color: [0.0, 1.0, 0.25]
         }
 
         let uniforms;
         const gl = initShader();
 
-        // 啟動 GSAP 捲動觸發
         if (gl && heroSection) {
             gsap.to(params, {
                 scrollProgress: 1,
@@ -791,7 +774,6 @@
             render();
         }
 
-        // --- WebGL 核心功能 ---
         function initShader() {
             const vsSource = document.getElementById("vertShader").innerHTML;
             const fsSource = document.getElementById("fragShader").innerHTML;
@@ -861,17 +843,14 @@
             gl.viewport(0, 0, canvasEl.width, canvasEl.height);
         }
 
-        // --- B. 原本的視差滾動效果 (Hero形狀 + 作品集圖片) ---
         window.addEventListener('scroll', function () {
             const scrolled = window.scrollY;
 
-            // Hero 幾何圖形與文字視差
             document.querySelectorAll('.shape, .hero-title, .hero-subtitle').forEach(el => {
                 const speed = el.getAttribute('data-speed') || 0.1;
                 el.style.transform = `translateY(${scrolled * speed}px)`;
             });
 
-            // 作品集圖片視差
             document.querySelectorAll('.parallax-img').forEach(img => {
                 const rect = img.parentElement.getBoundingClientRect();
                 if (rect.top < window.innerHeight && rect.bottom > 0) {
