@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⋆𐙚₊Portfolio˚⊹</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍒%3C/text%3E%3C/svg%3E">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* --- 1. 全域風格設定 (Brutalist Style) --- */
+        :root {
+            --bg-color: #f0f0f0;
+            --text-color: #1a1a1a;
+            --accent-color: #00ff41;
+            --border-style: 2px solid #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-top: 40px;
+            cursor: url('image/arrow.png') 0 0, auto;
+        }
+
+        /* 游標設定 */
+        a,
+        button,
+        .btn,
+        .nav-link,
+        .navbar-toggler,
+        .project-item,
+        .oval-btn {
+            cursor: url('image/hand.png') 10 0, pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- 2. 跑馬燈 (Marquee) --- */
+        .marquee-container {
+            background-color: var(--text-color);
+            color: var(--accent-color);
+            padding: 8px 0;
+            border-bottom: var(--border-style);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+        }
+
+        .marquee-content {
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* --- 3. 導覽列 --- */
+        header.custom-header {
+            position: sticky;
+            top: 40px;
+            z-index: 9999;
+            background-color: var(--bg-color);
+            background-image: url('image/header_bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-bottom: var(--border-style);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar {
+            background: transparent !important;
+            width: 100%;
+        }
+
+        .oval-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--accent-color);
+            border: 2px solid #000;
+            color: #000 !important;
+            width: 160px;
+            height: 65px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .oval-btn:hover {
+            transform: scale(1.1) rotate(-3deg);
+            background-color: #fff;
+            box-shadow: 5px 5px 0px #000;
+        }
+
+        @media (max-width: 768px) {
+            header.custom-header {
+                min-height: 80px;
+                padding: 10px;
+            }
+
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.95);
+                border: 2px solid #000;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                z-index: 10000;
+            }
+
+            .oval-btn {
+                width: 160px;
+                height: 65px;
+                border-radius: 50%;
+            }
+        }
+
+        /* --- 4. 主佈局網格 --- */
+        main {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-left: var(--border-style);
+            position: relative;
+        }
+
+        .grid-line {
+            grid-column: span 1;
+            border-right: var(--border-style);
+            height: 100%;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* --- 5. Hero 區塊 (重點修改區) --- */
+        .hero-section {
+            grid-column: 1 / -1;
+            padding: 100px 20px;
+            border-bottom: var(--border-style);
+            text-align: center;
+            border-right: var(--border-style);
+            background: var(--bg-color);
+
+            /* 必須設定 relative 讓內部的 absolute 元素定位 */
+            position: relative;
+            z-index: 1;
+            /* 防止液體跑出去 */
+            overflow: hidden;
+        }
+
+        /* 🟢 2. 新增：WebGL Canvas 樣式 */
+        canvas#gooey-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            /* 液體層級：比背景高，比文字低 */
+            pointer-events: none;
+            /* 讓滑鼠可以穿透 */
+            opacity: 0.9;
+        }
+
+        /* 文字設定 (確保在液體上方) */
+        .hero-title {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 900;
+            position: relative;
+            z-index: 10;
+            /* 文字最上層 */
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            background: var(--text-color);
+            color: var(--bg-color);
+            display: inline-block;
+            padding: 5px 15px;
+            position: relative;
+            z-index: 10;
+            /* 文字最上層 */
+        }
+
+        /* --- 其他區塊樣式 (保持不變) --- */
+        .about-section {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border-bottom: var(--border-style);
+            border-right: var(--border-style);
+            background: var(--bg-color);
+        }
+
+        .about-img-box {
+            border-right: none;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-img-box img {
+            width: 250px;
+            height: 250px;
+            border: var(--border-style);
+            border-radius: 50%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+
+        .about-img-box img:hover {
+            filter: grayscale(0%);
+        }
+
+        .about-text-box {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-decoration-color: var(--accent-color);
+        }
+
+        .carousel-section {
+            grid-column: 2 / 12;
+            border-left: var(--border-style);
+            border-right: var(--border-style);
+            border-bottom: var(--border-style);
+            background: #fff;
+        }
+
+        .carousel-inner,
+        .carousel-item img {
+            border-radius: 0 !important;
+        }
+
+        .gallery-section {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border-right: var(--border-style);
+            background: var(--bg-color);
+        }
+
+        .project-item {
+            border-right: var(--border-style);
+            border-bottom: var(--border-style);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 40px;
+            height: 500px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .project-item:nth-child(even) {
+            border-right: none;
+        }
+
+        .project-item:hover {
+            transform: translate(-8px, -8px);
+            box-shadow: 10px 10px 0px #1a1a1a;
+            border: 2px solid #1a1a1a;
+            z-index: 10;
+        }
+
+        .hover-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background-color: #000;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 10;
+            pointer-events: none;
+            transition: transform 0.2s ease;
+            border: 1px solid #fff;
+            white-space: nowrap;
+        }
+
+        .project-item:hover .hover-label {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .img-wrapper {
+            width: 80%;
+            height: 70%;
+            overflow: hidden;
+            border: var(--border-style);
+            position: relative;
+            background: #fff;
+            transition: all 0.3s;
+        }
+
+        .project-item:hover .img-wrapper {
+            filter: contrast(1.2);
+            border-color: #000;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            transform: translateY(0);
+            transition: transform 0.1s linear;
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #fff;
+            border: var(--border-style);
+            padding: 10px 15px;
+            z-index: 5;
+        }
+
+        .project-info h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border: var(--border-style);
+            background: var(--accent-color);
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .contact-section {
+            grid-column: 1 / -1;
+            padding: 60px;
+            text-align: center;
+            border-bottom: var(--border-style);
+            border-right: var(--border-style);
+            background: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        .btn-custom {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: var(--text-color);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-custom:hover {
+            background: #fff;
+            color: #000;
+            border: 2px solid #000;
+        }
+
+        footer {
+            grid-column: 1 / -1;
+            padding: 20px;
+            text-align: center;
+            border-right: var(--border-style);
+            background: var(--text-color);
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img-box {
+                border-right: none;
+                border-bottom: none;
+            }
+
+            .carousel-section {
+                grid-column: 1 / -1;
+                border-left: none;
+                border-right: var(--border-style);
+            }
+
+            .gallery-section {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item {
+                border-right: var(--border-style) !important;
+                height: 400px;
+            }
+
+            .grid-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script type="x-shader/x-fragment" id="vertShader">
+        precision mediump float;
+        varying vec2 vUv;
+        attribute vec2 a_position;
+        void main() {
+            vUv = a_position;
+            gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+    </script>
+    <script type="x-shader/x-fragment" id="fragShader">
+        precision mediump float;
+        varying vec2 vUv;
+        uniform vec2 u_resolution;
+        uniform float u_scroll_progr;
+        uniform float u_col_width;
+        uniform float u_seed;
+        uniform float u_scale;
+        uniform float u_time;
+        uniform float u_speed;
+        uniform vec3 u_color;
+
+        // Simplex Noise 算法
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+        float snoise(vec2 v) {
+            const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+            vec2 i = floor(v + dot(v, C.yy));
+            vec2 x0 = v - i + dot(i, C.xx);
+            vec2 i1;
+            i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+            vec4 x12 = x0.xyxy + C.xxzz;
+            x12.xy -= i1;
+            i = mod289(i);
+            vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+            vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+            m = m*m;
+            m = m*m;
+            vec3 x = 2.0 * fract(p * C.www) - 1.0;
+            vec3 h = abs(x) - 0.5;
+            vec3 ox = floor(x + 0.5);
+            vec3 a0 = x - ox;
+            m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+            vec3 g;
+            g.x = a0.x * x0.x + h.x * x0.y;
+            g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+            return 130.0 * dot(m, g);
+        }
+
+        float get_l(vec2 v) { return 1. - clamp(0., 1., length(v)); }
+        float rand(float n) { return fract(sin(n) * 43758.5453123); }
+
+        void main() {
+            float scale = .001 * u_scale;
+            float speed = .001 * u_speed;
+            vec2 uv = vUv;
+            uv.x *= (scale * u_resolution.x);
+            vec2 noise_uv = uv;
+            noise_uv *= 5.;
+            noise_uv.y *= (.25 * scale * u_resolution.y);
+            noise_uv += vec2(0., u_time * 1.5 * speed);
+            float shape = 0.;
+            shape += snoise(noise_uv);
+            shape = clamp(.5 + .5 * shape, 0., 1.);
+            shape *= pow(.5 * uv.y + .7 + pow(u_scroll_progr, 2.) + (.4 * u_scroll_progr * (1. - pow(vUv.x - .2, 2.))), 10.);
+            shape = clamp(shape, 0., 1.);
+            
+            // 下落效果計算
+            float dots = 0.;
+            float bars = 0.;
+            float light = 0.;
+            const int num_col = 9;
+            for (int i = 0; i < num_col; i++) {
+                vec2 col_uv = vUv;
+                float start_time_offset = rand(100. * (float(i) + u_seed));
+                float c_t = fract(u_time * speed + start_time_offset);
+                float drop_time = .2 + .6 * rand(10. * (float(i) + u_seed));
+                float before_drop_normal = c_t / drop_time;
+                float before_drop_t = pow(before_drop_normal, .4) * drop_time;
+                float after_drop_normal = max(0., c_t - drop_time) / (1. - drop_time);
+                float after_drop_t_dot = 3. * pow(after_drop_normal, 2.) * (1. - drop_time);
+                float after_drop_t_bar = pow(after_drop_normal, 2.) * (drop_time);
+                float eased_drop_t = step(c_t, drop_time) * before_drop_t;
+                eased_drop_t += step(drop_time, c_t) * (drop_time + after_drop_t_dot);
+                col_uv.y += (1. + 3. * rand(15. * float(i))) * u_scroll_progr;
+                col_uv.x *= (u_resolution.x / u_resolution.y);
+                col_uv *= (7. * scale * u_resolution.y);
+                col_uv.x += (u_col_width * (.5 * float(num_col) - float(i)));
+                vec2 dot_uv = col_uv;
+                dot_uv.y += 4. * (eased_drop_t - .5);
+                float dot = get_l(dot_uv);
+                dot = pow(dot, 4.);
+                float drop_grow = step(c_t, drop_time) * pow(before_drop_normal, .4);
+                drop_grow += step(drop_time, c_t) * mix(1., .8, clamp(7. * after_drop_normal, 0., 1.));
+                dot *= drop_grow;
+                dot *= step(.5, drop_time);
+                dots += dot;
+                vec2 bar_uv = col_uv;
+                bar_uv.y += step(c_t, drop_time) * 4. * (before_drop_t - .5);
+                bar_uv.y += step(drop_time, c_t) * 4. * (drop_time - after_drop_t_bar - .5);
+                float bar = smoothstep(-.5, 0., bar_uv.x) * (1. - smoothstep(0., .5, bar_uv.x));
+                bar = pow(bar, 4.);
+                light += bar * smoothstep(.0, .1, -bar_uv.x);
+                float bar_mask = smoothstep(-.2, .2, bar_uv.y);
+                bar *= bar_mask;
+                bars += bar;
+            }
+            shape += bars;
+            shape = clamp(shape, 0., 1.);
+            shape += dots;
+            float gooey = smoothstep(.48, .5, shape);
+            gooey -= .1 * smoothstep(.5, .6, shape);
+            
+            // 顏色混合
+            vec3 color = u_color;
+            color.r += .2 * (1. - vUv.y) * (1. - u_scroll_progr);
+            color *= gooey;
+            color = mix(color, vec3(1.), max(0., 1. - 2. * vUv.y) * light * smoothstep(.1, .7, snoise(.5 * uv)) * (smoothstep(.49, .6, shape) - smoothstep(.6, 1., shape)));
+            
+            gl_FragColor = vec4(color, gooey);
+        }
+    </script>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ⋆𐙚₊˚⊹🍒 /// 陳虹霖 PORTFOLIO /// HUNG LIN CHEN /// 1411222013 /// 𐙚. ݁₊⋆❀˖° /// 歡迎光臨 MY WEBSITE ///
+            ⋆𐙚₊˚⊹🍒 /// 陳虹霖 PORTFOLIO /// HUNG LIN CHEN /// 1411222013 /// 𐙚. ݁₊⋆❀˖° /// 歡迎光臨 MY WEBSITE ///
+        </div>
+    </div>
+
+    <header class="custom-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container-fluid justify-content-center position-relative">
+                <button class="navbar-toggler position-absolute start-0 ms-3" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#myNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse flex-grow-0" id="myNavbar">
+                    <ul class="navbar-nav align-items-center gap-3">
+                        <li class="nav-item"><a class="nav-link oval-btn" href="#home">TOP</a></li>
+                        <li class="nav-item"><a class="nav-link oval-btn" href="#about">ABOUT</a></li>
+                        <li class="nav-item"><a class="nav-link oval-btn" href="#portfolio">PORTFOLIO</a></li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link oval-btn" href="https://www.instagram.com/chxnlinh/" target="_blank">
+                                CONTACT
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="grid-line" style="left: 25%;"></div>
+        <div class="grid-line" style="left: 50%;"></div>
+        <div class="grid-line" style="left: 75%;"></div>
+
+        <section id="home" class="hero-section">
+            <canvas id="gooey-overlay"></canvas>
+
+            <h1 class="hero-title">Hello,<br>I am Hung Lin.</h1>
+            <p class="hero-subtitle">𐙚. ݁₊網站系統設計與製作⋆❀˖°</p>
+        </section>
+
+        <section class="carousel-section">
+            <div id="demo" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://picsum.photos/1200/500?random=10" alt="Los Angeles" class="d-block w-100">
+                        <div class="carousel-caption">
+                            <h3>Focus on Design</h3>
+                            <p>我的精選作品</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/1200/500?random=11" alt="Chicago" class="d-block w-100">
+                        <div class="carousel-caption">
+                            <h3>Focus on Design</h3>
+                            <p>我的精選作品</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-img-box">
+                <img src="image/about_me.JPG.jpg" alt="陳虹霖的照片">
+            </div>
+            <div class="about-text-box">
+                <h2 class="section-title">About Me</h2>
+                <h3>目前就讀台中科技大學 多媒體設計系</h3>
+                <p style="margin-top: 10px;">熱愛攝影與影像紀錄，擅長捕捉生活中的細膩情感。<br>擁有家教與團隊帶領經驗，具備良好的溝通能力與責任感，<br>致力於將創意轉化為有溫度的視覺作品。
+                </p>
+            </div>
+        </section>
+
+        <section id="portfolio" class="gallery-section">
+            <div class="project-item">
+                <div class="hover-label">Graphic Design</div>
+                <div class="floating-shape" style="width: 60px; height: 60px; top: 10%; left: 10%;" data-speed="-0.3">
+                </div>
+                <div class="img-wrapper"><img src="image/Graphic Design.png" class="project-img parallax-img"
+                        alt="作品1"></div>
+                <div class="project-info">
+                    <h3>商業攝影</h3>
+                    <p>平面設計 / 排版</p>
+                </div>
+            </div>
+            <div class="project-item">
+                <div class="hover-label">Photography</div>
+                <div class="img-wrapper"><img src="image/Photography.png" class="project-img parallax-img"
+                        alt="作品2"></div>
+                <div class="project-info">
+                    <h3>攝影集</h3>
+                    <p>攝影 / 後製</p>
+                </div>
+            </div>
+            <div class="project-item">
+                <div class="hover-label">Web Development</div>
+                <div class="floating-shape"
+                    style="width: 40px; height: 40px; bottom: 20%; right: 10%; background: #000;" data-speed="0.4">
+                </div>
+
+                <div class="img-wrapper">
+                    <img src="image/web_design.png" class="project-img parallax-img" alt="作品3">
+                </div>
+
+                <div class="project-info">
+                    <h3>網站系統設計與製作</h3>
+                    <p>網頁設計</p>
+                </div>
+            </div>
+            <a href="https://youtu.be/02Duxhw4QAQ" class="project-item" target="_blank">
+
+                <div class="hover-label">Animation Production</div>
+
+                <div class="img-wrapper">
+                    <img src="image/Animation.png" class="project-img parallax-img" alt="作品4">
+                </div>
+
+                <div class="project-info">
+                    <h3>深吹一口氣</h3>
+                    <p>動畫創作(👆點擊觀看)</p>
+                </div>
+
+            </a>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 style="font-size: 3rem; text-transform: uppercase;">CONTACT ME!</h2>
+            <p>有興趣合作嗎？歡迎透過以下方式聯繫我！</p>
+            <a href="mailto:chxnlinh@gmail.com" class="btn-custom">chxnlinh@gmail.com</a>
+        </section>
+
+        <footer>
+            <p>&copy; 1411222013 陳虹霖. All Rights Reserved.🍒</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- A. 註冊 GSAP ScrollTrigger ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        const canvasEl = document.querySelector("#gooey-overlay");
+        const heroSection = document.querySelector(".hero-section");
+        const devicePixelRatio = Math.min(window.devicePixelRatio, 2);
+
+        // WebGL 參數 (可在這裡調顏色)
+        const params = {
+            scrollProgress: 0,
+            colWidth: 0.7,
+            speed: 0.05,
+            scale: 0.25,
+            seed: 0.231,
+            // 螢光綠色 [R, G, B]
+            color: [0.0, 1.0, 0.25]
+        }
+
+        let uniforms;
+        const gl = initShader();
+
+        // 啟動 GSAP 捲動觸發
+        if (gl && heroSection) {
+            gsap.to(params, {
+                scrollProgress: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".hero-section",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+            render();
+        }
+
+        // --- WebGL 核心功能 ---
+        function initShader() {
+            const vsSource = document.getElementById("vertShader").innerHTML;
+            const fsSource = document.getElementById("fragShader").innerHTML;
+            const gl = canvasEl.getContext("webgl") || canvasEl.getContext("experimental-webgl");
+
+            if (!gl) { console.warn("WebGL not supported"); return null; }
+
+            function createShader(gl, sourceCode, type) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, sourceCode);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    gl.deleteShader(shader); return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, vsSource, gl.VERTEX_SHADER);
+            const fragmentShader = createShader(gl, fsSource, gl.FRAGMENT_SHADER);
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+
+            uniforms = {};
+            let uniformCount = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+            for (let i = 0; i < uniformCount; i++) {
+                let uniformName = gl.getActiveUniform(program, i).name;
+                uniforms[uniformName] = gl.getUniformLocation(program, uniformName);
+            }
+
+            const vertices = new Float32Array([-1., -1., 1., -1., -1., 1., 1., 1.]);
+            const vertexBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            gl.useProgram(program);
+            const positionLocation = gl.getAttribLocation(program, "a_position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            return gl;
+        }
+
+        function render() {
+            const currentTime = performance.now();
+            gl.uniform1f(uniforms.u_time, currentTime);
+            gl.uniform1f(uniforms.u_scroll_progr, params.scrollProgress);
+            gl.uniform1f(uniforms.u_col_width, params.colWidth);
+            gl.uniform1f(uniforms.u_speed, params.speed);
+            gl.uniform1f(uniforms.u_scale, params.scale);
+            gl.uniform1f(uniforms.u_seed, params.seed);
+            gl.uniform3f(uniforms.u_color, params.color[0], params.color[1], params.color[2]);
+            gl.uniform2f(uniforms.u_resolution, canvasEl.width, canvasEl.height);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            requestAnimationFrame(render);
+        }
+
+        function resizeCanvas() {
+            if (!heroSection) return;
+            const width = heroSection.offsetWidth;
+            const height = heroSection.offsetHeight;
+            canvasEl.width = width * devicePixelRatio;
+            canvasEl.height = height * devicePixelRatio;
+            gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+        }
+
+        // --- B. 原本的視差滾動效果 (Hero形狀 + 作品集圖片) ---
+        window.addEventListener('scroll', function () {
+            const scrolled = window.scrollY;
+
+            // Hero 幾何圖形與文字視差
+            document.querySelectorAll('.shape, .hero-title, .hero-subtitle').forEach(el => {
+                const speed = el.getAttribute('data-speed') || 0.1;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+
+            // 作品集圖片視差
+            document.querySelectorAll('.parallax-img').forEach(img => {
+                const rect = img.parentElement.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const offset = (window.innerHeight - rect.top) * 0.15;
+                    img.style.transform = `translateY(-${offset}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
